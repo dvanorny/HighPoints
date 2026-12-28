@@ -1,9 +1,18 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+module.exports = {
+  content: {
+    relative: true,
+    files: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  },
   theme: {
     extend: {
       colors: {
+        pine: '#176354',
+        ink: '#193632',
+        muted: '#566b67',
+        line: '#dde5df',
+        mist: '#dbe5df',
+        paper: '#f7f8f4',
         blue: {
           800: '#1e40af',
           900: '#1e3a8a',
@@ -21,7 +30,7 @@ export default {
         ltblue: '#C4D5F2',
       },
       fontFamily: {
-        serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+        serif: ['DM Serif Display', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {

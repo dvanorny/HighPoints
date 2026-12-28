@@ -1,6 +1,6 @@
 import { StateDetail } from '../types';
 
-const stateDetailsData: Record<string, StateDetail> = {
+export const stateDetailsData: Record<string, StateDetail> = {
   
   'WV': {
     code: 'WV',

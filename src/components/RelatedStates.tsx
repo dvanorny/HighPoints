@@ -3,37 +3,36 @@ import { MapPin } from 'lucide-react';
 import { RelatedState } from '../types';
 
 interface RelatedStatesProps {
-  currentState: string;
   relatedStates: RelatedState[];
 }
 
-const RelatedStates = ({ currentState, relatedStates }: RelatedStatesProps) => {
+const RelatedStates = ({ relatedStates }: RelatedStatesProps) => {
   if (!relatedStates.length) return null;
-  
+
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h3 className="text-xl font-serif font-bold mb-4 text-blue-900">Related Trips</h3>
+    <div className="panel">
+      <h3 className="text-xl font-semibold tracking-tight mb-4 text-ink">Related Trips</h3>
       <div className="space-y-3">
         {relatedStates.map((state) => (
-          <Link 
+          <Link
             key={state.code}
             to={`/state/${state.code}`}
-            className="flex items-start p-3 rounded-md hover:bg-blue-50 transition group"
+            className="flex items-center py-2 rounded-md hover:bg-paper transition group"
           >
             <div className="flex-shrink-0 mr-3">
-              <div className="w-24 h-14 rounded-md overflow-hidden">
-                <img 
-                  src={state.thumbnail} 
+              <div className="w-16 h-14 rounded-md overflow-hidden">
+                <img
+                  src={state.thumbnail}
                   alt={state.name}
                   className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                 />
               </div>
             </div>
             <div className="flex-grow">
-              <h4 className="font-medium text-blue-900 group-hover:text-blue-700 transition">
+              <h4 className="font-medium text-ink group-hover:text-pine transition">
                 {state.name}
               </h4>
-              <p className="text-sm text-gray-600 flex items-center">
+              <p className="text-sm text-muted flex items-center">
                 <MapPin size={12} className="mr-1" />
                 {state.relation}
               </p>

@@ -1,3 +1,178 @@
+@config "../tailwind.config.cjs";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.page-width {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+.nav-link {
+  @apply flex items-center gap-2 border-b-2 border-transparent pt-0.5 text-sm font-semibold text-muted transition-colors hover:text-pine;
+}
+
+.nav-link[aria-current] {
+  @apply border-pine text-pine;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: clamp(210px, 16vw, 250px);
+  padding-block: 20px;
+  background-color: #103535;
+  background-image: linear-gradient(90deg, #10353555 30%, transparent 62%), url('/mountains.jpg');
+  background-position: center 32%;
+  background-size: cover;
+  color: white;
+}
+
+.eyebrow {
+  @apply flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#ffca7c];
+}
+
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+
+.hero h1 {
+  @apply my-3 font-serif leading-tight tracking-tight;
+  font-size: clamp(3rem, 5.2vw, 4.75rem);
+}
+
+.hero-copy {
+  @apply text-lg text-white/90;
+}
+
+.panel {
+  @apply rounded-2xl border border-line bg-white p-5 sm:p-7;
+  box-shadow: 0 4px 15px rgb(25 54 50 / 4%);
+}
+
+.panel h2 {
+  @apply text-[22px] font-bold tracking-tight;
+}
+
+.map-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.legend, .legend span {
+  @apply flex items-center;
+}
+
+.legend {
+  @apply gap-5 text-sm text-muted;
+}
+
+.legend span {
+  @apply gap-2;
+}
+
+.legend i {
+  @apply h-3 w-3 rounded-full;
+}
+
+.state-map {
+  width: 100%;
+  margin: auto;
+  padding-block: 24px 6px;
+}
+
+.state-map path {
+  @apply fill-mist stroke-white transition-colors;
+  stroke-width: 1.5;
+}
+
+.state-map text {
+  @apply fill-muted font-semibold;
+  font-size: 15px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.state-map .visited path {
+  @apply fill-pine;
+}
+
+.state-map .visited text, .state-map a:is(:hover, :focus-visible) text {
+  @apply fill-white;
+}
+
+.state-map a:is(:hover, :focus-visible) path {
+  fill: #b95c21;
+}
+
+.trip-panel progress {
+  @apply mt-3 block h-2 w-full overflow-hidden rounded-full bg-mist;
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  @apply bg-mist;
+}
+
+progress::-webkit-progress-value {
+  @apply rounded-full bg-pine;
+}
+
+progress::-moz-progress-bar {
+  @apply rounded-full bg-pine;
+}
+
+.trip-row {
+  @apply flex items-center gap-3 py-4 last:pb-0;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    background-image: linear-gradient(90deg, #0a3031d9, #0a30316b 55%, transparent), url('/mountains.jpg');
+    background-position: 60% center;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 200px;
+    background-image: linear-gradient(90deg, #0a3031e6, #0a303177), url('/mountains.jpg');
+    background-position: 69% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 3rem);
+  }
+
+  .hero-copy {
+    @apply max-w-[17rem] text-base;
+  }
+
+  .nav-link svg, .state-map text {
+    display: none;
+  }
+
+  .legend {
+    @apply text-xs;
+  }
+
+  .state-map {
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 440px) {
+  header .page-width {
+    @apply flex-col justify-center gap-1;
+    height: 96px;
+  }
+
+  header nav {
+    height: 40px !important;
+  }
+}
