@@ -23,17 +23,18 @@ jobs:
         with:
           node-version: '24.x'
 
-      - name: npm install, build, and test
+      - name: Build the production site
         run: |
-          npm install
-          npm run build --if-present
-          npm run test --if-present
+          npm ci
+          npm run build
+          test -s dist/index.html
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
-          name: node-app
-          path: .
+          name: highpoints-site
+          path: dist/
+          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
@@ -46,8 +47,9 @@ jobs:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
-          name: node-app
-      
+          name: highpoints-site
+          path: dist/
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
@@ -61,5 +63,6 @@ jobs:
         with:
           app-name: 'highpoints'
           slot-name: 'Production'
-          package: .
-          
+          resource-group-name: azure-signup-rg
+          package: dist/
+          startup-command: pm2 serve /home/site/wwwroot 8080 --no-daemon --spa
