@@ -1,6 +1,9 @@
 # Development Steps
-1. Within Visual Studio Code, go to Terminal and type "npm run build"
-2. Using Run and Debug window, click Play OR open "http://localhost:5173/" 
+1. Run `npm ci` in the project folder if you haven't installed dependencies yet.
+2. Run `npm run dev` and keep the terminal open.
+3. Open the URL printed by Vite, usually http://localhost:5173/. For VS Code debugging, start Vite before clicking Play.
+
+`npm run build` creates the production files in `dist` without starting a server.
 
 # To Add a New State
 1. Update src > states.ts (to turn state green on the map)

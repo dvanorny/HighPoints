@@ -203,6 +203,16 @@ const StateDetail = () => {
             </div>
           </div>
 
+          {/* Fun Trivia */}
+          <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 className="text-xl font-serif font-bold mb-4 text-blue-900">Fun Trivia</h3>
+            <div className="space-y-3 text-gray-700">
+              <div className="flex items-start">
+                <span>{stateData.funtrivia}</span>
+              </div>
+            </div>
+          </div>
+
           {/* Links */}
           <div className="bg-white rounded-lg shadow-md p-6 mb-6">
             <h3 className="text-xl font-serif font-bold mb-4 text-blue-900">Additional Links</h3>

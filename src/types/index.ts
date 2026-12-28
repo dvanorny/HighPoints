@@ -32,6 +32,7 @@ export interface StateDetail {
   heroImage: string;
   mapImage: string;
   highlights?: string[];
+  funtrivia?: string;
   information: {
     elevation: number;
     elevationRank: number;
